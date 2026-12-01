@@ -8,8 +8,15 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' && github.event.inputs.confirm == 'publish'
 
@@ -24,20 +31,16 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@v4
 
-    - name: Build package
-      run: uv build
-
     - name: Check if version already exists on PyPI
       run: |
-        uv pip install --system tomli
         python << 'EOF'
-        import tomli
+        import tomllib
         import urllib.request
         import urllib.error
         import sys
 
         with open("pyproject.toml", "rb") as f:
-            data = tomli.load(f)
+            data = tomllib.load(f)
 
         name = data["project"]["name"]
         version = data["project"]["version"]
@@ -53,10 +56,39 @@ jobs:
             if e.code == 404:
                 print(f"Version {version} not found on PyPI. Proceeding with publish.")
             else:
-                print(f"::warning::PyPI API returned unexpected status {e.code}. Proceeding anyway.")
+                raise
         EOF
 
+    - name: Run tests
+      run: uv run --locked --extra test pytest -q
+
+    - name: Build package
+      run: uv build
+
+    - name: Upload distributions
+      uses: actions/upload-artifact@v4
+      with:
+        name: python-distributions
+        path: dist/
+        if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/fastapi-toolbox
+    permissions:
+      id-token: write
+
+    steps:
+    - name: Download distributions
+      uses: actions/download-artifact@v4
+      with:
+        name: python-distributions
+        path: dist/
+
     - name: Publish to PyPI
-      env:
-        UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
-      run: uv publish
+      uses: pypa/gh-action-pypi-publish@release/v1
+      with:
+        attestations: true

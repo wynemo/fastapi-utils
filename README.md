@@ -334,9 +334,16 @@ uv build
 
 ## Publish
 
-uv publish
+Releases use GitHub Actions Trusted Publishing with automatic PyPI attestations.
 
-Enter `__token__` as username and then enter your PyPI token
+One-time setup: add a GitHub Trusted Publisher in the PyPI project's Publishing
+settings with owner `wynemo`, repository `fastapi-utils`, workflow `publish.yml`,
+and environment `pypi`. Create the matching `pypi` environment in GitHub.
+
+For each release, update the version in `pyproject.toml` and `uv.lock`, push to
+`main`, then run the **Publish to PyPI** workflow on `main` with confirmation
+`publish`. After publishing, verify the release's **Security** tab on PyPI shows
+provenance for both distributions. No `PYPI_TOKEN` secret is required.
 
 ## License
 

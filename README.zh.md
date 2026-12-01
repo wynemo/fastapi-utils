@@ -334,9 +334,16 @@ uv build
 
 ## 发布
 
-uv publish
+通过 GitHub Actions 的 Trusted Publishing 发布，并自动上传 PyPI 来源证明。
 
-输入__token__作为用户名 然后输入pypi的token
+首次配置：在 PyPI 项目的 Publishing 设置中添加 GitHub Trusted Publisher，
+所有者填 `wynemo`，仓库填 `fastapi-utils`，工作流填 `publish.yml`，环境填 `pypi`。
+在 GitHub 中创建同名的 `pypi` 环境。
+
+每次发布时，更新 `pyproject.toml` 和 `uv.lock` 中的版本号并推送到 `main`，
+然后在 `main` 分支手动运行 **Publish to PyPI** 工作流，确认字段填 `publish`。
+发布后检查 PyPI 新版本的 **Security** 页，确认 wheel 和源码包均有来源证明。
+该流程不需要 `PYPI_TOKEN` Secret。
 
 ## License
 
