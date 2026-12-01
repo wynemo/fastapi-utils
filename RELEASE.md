@@ -1,5 +1,12 @@
 # Release Notes
 
+## v0.7.2
+
+### 修复
+
+- 为 `NextJSRouteMiddleware` 的 HTML 回退响应添加 `Cache-Control`，默认值为 `no-cache, no-store, must-revalidate`，并支持通过 `cachecontrol` 参数自定义。
+- 增加 GET、HEAD 回归测试，验证无扩展名路由与 `.html` 路由的缓存策略、ETag 和 Content-Length 一致。
+
 ## v0.6.8
 
 ### 改进
