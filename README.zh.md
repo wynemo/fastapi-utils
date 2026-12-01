@@ -115,13 +115,14 @@ app.mount("/", StaticFilesCache(directory=front_folder), name="static")
 # 示例2：使用自定义缓存策略
 app.mount("/static", StaticFilesCache(
     directory="static_files",
-    cachecontrol="max-age=3600"  # 缓存1小时
+    cachecontrol="max-age=3600",  # 缓存1小时
+    cache_extensions=[".html", ".txt", ".json"]
 ), name="static")
 ```
 
 #### 主要特性
 
-- **自动缓存控制**：自动为 `.html` 和 `.txt` 文件添加 Cache-Control 响应头
+- **自动缓存控制**：自动为配置的后缀添加 Cache-Control 响应头（默认 `.html` 和 `.txt`）
 - **可配置策略**：通过 `cachecontrol` 参数自定义缓存行为
 - **完全兼容**：继承自 FastAPI StaticFiles，保留所有原有功能
 
@@ -131,6 +132,7 @@ app.mount("/static", StaticFilesCache(
 |------|------|--------|
 | `directory` | 静态文件目录路径 | 必填 |
 | `cachecontrol` | Cache-Control 头的值 | `"no-cache, no-store, must-revalidate"` |
+| `cache_extensions` | 文件后缀列表；传入空列表可禁用自定义缓存控制 | `(".html", ".txt")` |
 | 其他参数 | 与标准 StaticFiles 相同 | - |
 
 #### 常用缓存策略

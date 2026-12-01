@@ -115,13 +115,14 @@ app.mount("/", StaticFilesCache(directory=front_folder), name="static")
 # Example 2: Using custom cache policy
 app.mount("/static", StaticFilesCache(
     directory="static_files",
-    cachecontrol="max-age=3600"  # Cache for 1 hour
+    cachecontrol="max-age=3600",  # Cache for 1 hour
+    cache_extensions=[".html", ".txt", ".json"]
 ), name="static")
 ```
 
 #### Key Features
 
-- **Auto Cache Control**: Automatically adds Cache-Control response headers for `.html` and `.txt` files
+- **Auto Cache Control**: Automatically adds Cache-Control response headers for configured suffixes (defaults to `.html` and `.txt`)
 - **Configurable Policy**: Customize cache behavior via `cachecontrol` parameter
 - **Full Compatibility**: Inherits from FastAPI StaticFiles, retaining all original functionality
 
@@ -131,6 +132,7 @@ app.mount("/static", StaticFilesCache(
 |-----------|-------------|---------|
 | `directory` | Static files directory path | Required |
 | `cachecontrol` | Cache-Control header value | `"no-cache, no-store, must-revalidate"` |
+| `cache_extensions` | File suffix list; an empty list disables custom cache control | `(".html", ".txt")` |
 | Other parameters | Same as standard StaticFiles | - |
 
 #### Common Cache Strategies

@@ -3,6 +3,7 @@ Static files utilities for FastAPI
 """
 
 import os
+from typing import Sequence
 from fastapi.staticfiles import StaticFiles
 from starlette.responses import FileResponse, Response
 from starlette.types import Scope
@@ -10,19 +11,27 @@ from starlette.types import Scope
 
 class StaticFilesCache(StaticFiles):
     """
-    StaticFiles subclass with configurable cache control headers for HTML and text files
+    StaticFiles subclass with configurable cache control headers by file suffix
     """
 
-    def __init__(self, *args, cachecontrol="no-cache, no-store, must-revalidate", **kwargs):
+    def __init__(
+        self,
+        *args,
+        cachecontrol="no-cache, no-store, must-revalidate",
+        cache_extensions: Sequence[str] = (".html", ".txt"),
+        **kwargs,
+    ):
         """
         Initialize StaticFilesCache
 
         Args:
             *args: Arguments passed to StaticFiles
-            cachecontrol: Cache control header value for HTML/text files
+            cachecontrol: Cache control header value for matching files
+            cache_extensions: File suffixes to apply cache control to; empty disables it
             **kwargs: Keyword arguments passed to StaticFiles
         """
         self.cachecontrol = cachecontrol
+        self.cache_extensions = tuple(cache_extensions)
         super().__init__(*args, **kwargs)
 
     def file_response(
@@ -33,7 +42,7 @@ class StaticFilesCache(StaticFiles):
         status_code: int = 200,
     ) -> Response:
         """
-        Create a file response with cache control headers for HTML and text files
+        Create a file response with cache control headers for configured file suffixes
 
         Args:
             full_path: Full path to the file
@@ -44,7 +53,7 @@ class StaticFilesCache(StaticFiles):
         Returns:
             Response object
         """
-        if full_path.endswith(".html") or full_path.endswith(".txt"):
+        if full_path.endswith(self.cache_extensions):
             resp: Response = FileResponse(full_path, status_code=status_code, stat_result=stat_result)
             resp.headers.setdefault("Cache-Control", self.cachecontrol)
             return resp
