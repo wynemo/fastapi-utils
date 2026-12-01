@@ -188,6 +188,7 @@ app.add_middleware(
 | `static_dir` | 静态文件目录路径 | 必填 |
 | `skip_prefixes` | 要跳过处理的路径前缀列表 | `[]` |
 | `index_file` | 根路径的默认文件名（不带扩展名） | `"index"` |
+| `cachecontrol` | HTML 回退响应的 Cache-Control 头的值 | `"no-cache, no-store, must-revalidate"` |
 
 #### 工作原理
 

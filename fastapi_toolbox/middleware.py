@@ -23,6 +23,7 @@ class NextJSRouteMiddleware(BaseHTTPMiddleware):
         static_dir: str,
         skip_prefixes: Optional[List[str]] = None,
         index_file: str = "index",
+        cachecontrol: str = "no-cache, no-store, must-revalidate",
     ):
         """
         初始化中间件
@@ -32,11 +33,13 @@ class NextJSRouteMiddleware(BaseHTTPMiddleware):
             static_dir: 静态文件目录路径
             skip_prefixes: 要跳过的路径前缀列表，这些路径不会被处理
             index_file: 根路径对应的默认文件名（不含扩展名）
+            cachecontrol: HTML 回退响应的 Cache-Control 头
         """
         super().__init__(app)
         self.static_dir = static_dir
         self.skip_prefixes = skip_prefixes or []
         self.index_file = index_file
+        self.cachecontrol = cachecontrol
 
     async def dispatch(self, request: Request, call_next):
         """处理请求"""
@@ -59,6 +62,10 @@ class NextJSRouteMiddleware(BaseHTTPMiddleware):
             html_file = os.path.join(self.static_dir, f"{clean_path}.html")
 
             if os.path.exists(html_file):
-                return FileResponse(html_file, media_type="text/html")
+                return FileResponse(
+                    html_file,
+                    media_type="text/html",
+                    headers={"Cache-Control": self.cachecontrol},
+                )
 
         return response

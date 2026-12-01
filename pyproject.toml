@@ -38,6 +38,7 @@ keywords = ["fastapi", "starlette", "web", "utilities"]
 [project.optional-dependencies]
 test = [
     "pytest>=7.0.0",
+    "httpx",
 ]
 
 [project.urls]

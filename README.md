@@ -188,6 +188,7 @@ app.add_middleware(
 | `static_dir` | Static files directory path | Required |
 | `skip_prefixes` | List of path prefixes to skip processing | `[]` |
 | `index_file` | Default filename for root path (without extension) | `"index"` |
+| `cachecontrol` | Cache-Control header value for HTML fallback responses | `"no-cache, no-store, must-revalidate"` |
 
 #### How It Works
 
