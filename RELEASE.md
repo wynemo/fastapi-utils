@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.7.3
+
+### 发布流程
+
+- 通过 GitHub Actions Trusted Publishing 发布，不再依赖长期 PyPI 令牌。
+- 自动为 wheel 和源码包生成并上传来源证明（Attestations）。
+- 包含 v0.7.2 的 HTML 回退响应缓存头修复，库代码未变更。
+
 ## v0.7.2
 
 ### 修复
