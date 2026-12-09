@@ -5,7 +5,7 @@ Static files utilities for FastAPI
 import os
 from typing import Sequence
 from fastapi.staticfiles import StaticFiles
-from starlette.responses import FileResponse, Response
+from starlette.responses import Response
 from starlette.types import Scope
 
 
@@ -53,9 +53,7 @@ class StaticFilesCache(StaticFiles):
         Returns:
             Response object
         """
+        resp = super().file_response(full_path, stat_result, scope, status_code)
         if full_path.endswith(self.cache_extensions):
-            resp: Response = FileResponse(full_path, status_code=status_code, stat_result=stat_result)
             resp.headers.setdefault("Cache-Control", self.cachecontrol)
-            return resp
-        else:
-            return super().file_response(full_path, stat_result, scope, status_code)
+        return resp
