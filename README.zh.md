@@ -132,7 +132,7 @@ app.mount("/static", StaticFilesCache(
 |------|------|--------|
 | `directory` | 静态文件目录路径 | 必填 |
 | `cachecontrol` | Cache-Control 头的值 | `"no-cache, no-store, must-revalidate"` |
-| `cache_extensions` | 文件后缀列表；传入空列表可禁用自定义缓存控制 | `(".html", ".txt")` |
+| `cache_extensions` | 单个后缀字符串（如 `".html"`）或后缀序列；传入空字符串或空序列可禁用自定义缓存控制 | `(".html", ".txt")` |
 | 其他参数 | 与标准 StaticFiles 相同 | - |
 
 #### 常用缓存策略

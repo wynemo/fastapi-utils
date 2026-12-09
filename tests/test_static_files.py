@@ -14,6 +14,13 @@ from fastapi_toolbox import StaticFilesCache
         ("app.js", {"cache_extensions": (".js",)}, True),
         ("index.html", {"cache_extensions": (".js",)}, False),
         ("index.html", {"cache_extensions": ()}, False),
+        ("index.html", {"cache_extensions": ".html"}, True),
+        ("notes.t", {"cache_extensions": ".html"}, False),
+        ("notes.h", {"cache_extensions": ".html"}, False),
+        ("notes.m", {"cache_extensions": ".html"}, False),
+        ("notes.l", {"cache_extensions": ".html"}, False),
+        ("index.html", {"cache_extensions": ""}, False),
+        ("index.html", {"cache_extensions": [".html", ".txt"]}, True),
     ],
 )
 @pytest.mark.parametrize("cachecontrol", [None, "public, max-age=3600"])
