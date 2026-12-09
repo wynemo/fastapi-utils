@@ -132,7 +132,7 @@ app.mount("/static", StaticFilesCache(
 |-----------|-------------|---------|
 | `directory` | Static files directory path | Required |
 | `cachecontrol` | Cache-Control header value | `"no-cache, no-store, must-revalidate"` |
-| `cache_extensions` | File suffix list; an empty list disables custom cache control | `(".html", ".txt")` |
+| `cache_extensions` | A single suffix string (e.g. `".html"`) or a sequence of suffixes; an empty string or sequence disables custom cache control | `(".html", ".txt")` |
 | Other parameters | Same as standard StaticFiles | - |
 
 #### Common Cache Strategies
